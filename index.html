@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>أكواد جواهر فري فاير مجانية</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      direction: rtl;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 420px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #2a5298;
+    }
+    button.generate {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2a5298;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button.generate:hover {
+      background: #1e3c72;
+    }
+    .code-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f4f4;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-family: monospace;
+      font-size: 15px;
+    }
+    .copy-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: #0056b3;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎁 أكواد جواهر فري فاير مجانية 🎁</h1>
+    <button class="generate" onclick="generateCodes()">توليد الأكواد</button>
+    <div id="codes"></div>
+  </div>
+
+  <script>
+    function generateCode() {
+      let code = "";
+      for (let i = 0; i < 16; i++) {
+        code += Math.floor(Math.random() * 10); // رقم بين 0-9
+      }
+      return code;
+    }
+
+    function generateCodes() {
+      let container = document.getElementById("codes");
+      container.innerHTML = "";
+      for (let i = 0; i < 10; i++) {
+        let code = generateCode();
+        let codeBox = document.createElement("div");
+        codeBox.className = "code-box";
+        codeBox.innerHTML = `
+          <span>${code}</span>
+          <button class="copy-btn" onclick="copyCode('${code}')">نسخ</button>
+        `;
+        container.appendChild(codeBox);
+      }
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        alert("تم نسخ الكود: " + code);
+      });
+    }
+  </script>
+</body>
+</html>
